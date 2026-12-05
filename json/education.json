@@ -1,0 +1,60 @@
+{
+  "education": {
+    "id": [
+      {
+        "icon": "GraduationCap",
+        "active": true,
+        "type": "Pendidikan Tinggi (S1)",
+        "period": "2020 - 2024",
+        "degree": "Sarjana Teknologi Informasi (S.Tr.Kom.)",
+        "institution": "Nama Universitas",
+        "description": "Fokus pada rekayasa perangkat lunak, pengembangan aplikasi web, sistem basis data, dan teknologi informasi.",
+        "highlights": [
+          "Mempelajari pengembangan aplikasi berbasis web dan rekayasa perangkat lunak.",
+          "Mendalami sistem basis data dan penerapan teknologi informasi."
+        ]
+      },
+      {
+        "icon": "GraduationCap",
+        "active": false,
+        "type": "Pendidikan Menengah",
+        "period": "2017 - 2020",
+        "degree": "Sekolah Menengah Kejuruan (SMK)",
+        "institution": "Nama Sekolah",
+        "description": "Mempelajari dasar-dasar teknologi informasi dan keterampilan sesuai bidang kejuruan.",
+        "highlights": [
+          "Mempelajari dasar pemrograman dan teknologi komputer.",
+          "Mengembangkan keterampilan teknis melalui pembelajaran praktik."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "icon": "award",
+        "active": true,
+        "type": "Undergraduate Education",
+        "period": "2020 - 2024",
+        "degree": "Bachelor of Applied Computer Science",
+        "institution": "University Name",
+        "description": "Focused on software engineering, web application development, database systems, and information technology.",
+        "highlights": [
+          "Studied web application development and software engineering.",
+          "Explored database systems and information technology applications."
+        ]
+      },
+      {
+        "icon": "award",
+        "active": false,
+        "type": "Secondary Education",
+        "period": "2017 - 2020",
+        "degree": "Vocational High School",
+        "institution": "School Name",
+        "description": "Studied information technology fundamentals and practical skills related to the vocational field.",
+        "highlights": [
+          "Learned programming fundamentals and computer technology.",
+          "Developed technical skills through practical learning."
+        ]
+      }
+    ]
+  }
+}
