@@ -1,6 +1,14 @@
+import { useEffect, useState } from "react";
+import { getSocialMedia } from "../services/appServices";
 
 const socialIcons = {
-  GitHub: (
+  Facebook: (
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" className="bi bi-facebook w-5 h-5 fill-current" viewBox="0 0 16 16">
+      <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+    </svg>
+  ),
+
+  Github: (
     <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
       <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.51.4.35.75 1.03.75 2.08v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
     </svg>
@@ -19,48 +27,66 @@ const socialIcons = {
   ),
 };
 
-const SocialLinks = ({ profile, t }) => {
-  const socialLinks = [
-    {
-      name: "GitHub",
-      url: profile?.social?.github || "",
-    },
-    {
-      name: "LinkedIn",
-      url: profile?.social?.linkedin || "",
-    },
-    {
-      name: "Instagram",
-      url: profile?.social?.instagram || "",
-    },
-  ];
+const SocialLinks = ({ profile, translation }) => {
+  const [socialLinks, setSocialLinks] = useState([]);
+  
+  const getSocialLinks = async () => {
+    try {
+      const res = await getSocialMedia();
+      setSocialLinks(res);
+    } catch (error) {
+      console.error("Error fetching social links:", error);
+    }
+  };
+  
 
-  return (
-    <div className="pt-6 border-t-0 md:border-t border-[var(--card-border)] dark:border-[var(--border-subtle)] flex flex-wrap items-center justify-center lg:justify-start gap-6">
+  useEffect(() => {
+    getSocialLinks();
+  }, []);
 
-      <span className="text-xs uppercase tracking-wider font-bold text-[var(--text-muted)] dark:text-white/90">
-        {t.connectWithMe}
-      </span>
+   return (
+      <div className="pt-6 border-t-0 md:border-t border-[var(--card-border)] dark:border-[var(--border-subtle)] flex flex-wrap items-center justify-center lg:justify-start gap-6">
 
-      <div className="flex items-center gap-3">
-        {socialLinks
-          .filter((social) => social.url)
-          .map((social) => (
-            <a
-              key={social.name}
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${social.name} Profile`}
-              className="w-10 h-10 rounded-xl bg-[var(--surface)] border border-[var(--card-border)] flex items-center justify-center text-[var(--text)] hover:text-white hover:bg-[#0F766E] hover:border-[#0F766E] hover:-translate-y-1 transition-all shadow-sm"
-            >
-              {socialIcons[social.name]}
-            </a>
-          ))}
+        <span className="text-xs uppercase tracking-wider font-bold text-[var(--text-muted)] dark:text-white/90">
+          {translation?.connectWithMe}
+        </span>
+
+        <div className="flex items-center gap-3">
+          {socialLinks
+            .filter((social) => social.url)
+            .map((social) => (
+              <a
+                key={social.name}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${social.name} Profile`}
+                className="
+                  w-10 h-10 rounded-xl
+                  flex items-center justify-center
+
+                  bg-white dark:bg-white/5
+                  border border-slate-200 dark:border-white/10
+
+                  text-slate-600 dark:text-slate-300
+
+                  hover:bg-[#0F766E]
+                  hover:border-[#0F766E]
+                  hover:text-white
+
+                  hover:-translate-y-1
+                  hover:shadow-lg hover:shadow-[#0F766E]/20
+
+                  transition-all duration-300 ease-out
+                "
+              >
+                {socialIcons[social.name]}
+              </a>
+            ))}
+        </div>
+
       </div>
-
-    </div>
-  );
+    );
 };
 
 export default SocialLinks;

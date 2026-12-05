@@ -1,0 +1,130 @@
+
+{
+  "name": "Rikiansyah Aris Kurniawan, S.Tr.Kom.",
+  "firstName": "Rikiansyah",
+  "lastName": "Aris Kurniawan",
+  "email": "rikiansyah.aris29@gmail.com",
+  "phone": "+62895389009911",
+  "location": {
+    "id": "Banyuwangi, Jawa Timur, Indonesia",
+    "en": "Banyuwangi, East Java, Indonesia"
+  },
+  "interests": {
+    "id": {
+        "title" : "Minat & Fokus",
+        "subtitle": "Bidang Interesial Saya:",
+        "items":[
+            {
+                "name": "Pengembangan Aplikasi Web",
+                "icon": "Globe"
+            },
+            {
+                "name": "Pembelajaran Berbasis Game",
+                "icon": "Gamepad2"
+            },
+            {
+                "name": "SEO & Strategi Konten",
+                "icon": "TrendingUp"
+            }
+        ]
+    },
+    "en": { 
+        "title": "Interests & Focus",
+        "subtitle": "My Areas of Interest:",
+        "items": [
+             {
+                "name": "Web App Engineering",
+                "icon": "Globe"
+            },
+            {
+                "name": "Game-Based Learning",
+                "icon": "Gamepad2"
+            },
+            {
+                "name": "SEO & Content Strategy",
+                "icon": "TrendingUp"
+            }
+        ]
+    }
+  },
+  "about": {
+    "id": {
+      "subtitle": "Mengenal lebih dekat dedikasi saya dalam pendidikan teknologi, pengembangan web, dan inovasi kreatif.",
+      "headline": "Menjembatani Dunia Pendidikan & Industri Digital Melalui Teknologi.",
+      "description": [
+        "Halo! Saya adalah seorang praktisi di bidang pendidikan IT dan pengembangan web. Saya tertarik pada bagaimana teknologi dapat dimanfaatkan bukan hanya sebagai alat, tetapi juga sebagai media pembelajaran yang menarik.",
+        "Dalam aktivitas sehari-hari, saya aktif mengajar dan membimbing siswa dalam memahami dasar-dasar pemrograman, logika algoritma, pengembangan web, dan robotika. Bagi saya, melihat siswa berhasil membangun karya digital mereka sendiri merupakan bagian paling memuaskan."
+      ]
+    },
+    "en": {
+      "subtitle": "A closer look at my dedication to tech education, web development, and creative innovation.",
+      "headline": "Bridging Education & the Digital Industry Through Technology.",
+      "description": [
+        "Hello! I am a practitioner in IT education and web development. I am interested in how technology can be used not only as a tool, but also as an engaging learning medium.",
+        "In my day-to-day work, I actively teach and guide students in understanding programming fundamentals, algorithmic logic, web development, and robotics. For me, seeing students successfully build their own digital creations is the most rewarding part."
+      ]
+    }
+  },
+  "profileOverview": {
+    "id": {
+      "title": "Ringkasan Profil",
+      "subtitle": "Gambaran Umum Profil",
+      "items": [
+        {
+          "label": "Pendidikan",
+          "title": "Lulusan IT - TRPL",
+          "description": "Teknologi Informasi",
+          "icon": "GraduationCap"
+        },
+        {
+          "label": "Profesi Saat Ini",
+          "title": "Guru IT & Pengembang Web",
+          "description": "Teknologi & Pendidikan",
+          "icon": "BriefcaseBusiness"
+        },
+        {
+          "label": "Fokus Pengajaran",
+          "title": "Coding, Web & Robotika",
+          "description": "Scratch, Pengembangan Game, Arduino",
+          "icon": "Code2"
+        },
+        {
+          "label": "Latar Belakang Sebelumnya",
+          "title": "Desain Grafis & Laravel",
+          "description": "Desain Kreatif & Pemrograman Web",
+          "icon": "User"
+        }
+      ]
+    },
+    "en": {
+      "title": "Professional Snapshot",
+        "subtitle": "Profile Overview",
+        "items": [
+            {
+                "label": "Education",
+                "title": "IT - TRPL Graduate",
+                "description": "Information Technology",
+                "icon": "GraduationCap"
+            },
+            {
+                "label": "Current Profession",
+                "title": "IT Teacher & Web Developer",
+                "description": "Technology & Education",
+                "icon": "BriefcaseBusiness"
+            },
+            {
+                "label": "Teaching Focus",
+                "title": "Coding, Web & Robotics",
+                "description": "Scratch, Game Development, Arduino",
+                "icon": "Code2"
+            },
+            {
+                "label": "Previous Background",
+                "title": "Graphic Design & Laravel",
+                "description": "Creative Design & Web Programming",
+                "icon": "User"
+            }
+        ]
+    }
+  }
+}

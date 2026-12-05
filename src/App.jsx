@@ -1,34 +1,56 @@
-import Navbar from './sections/Navbar'
-import Hero from './sections/Hero'
-import { portfolioData } from "./data/portfolioData";
-import About from './sections/About'
-import Skills from './sections/Skills'
-import Projects from './sections/Projects'
-import Contact from './sections/Contact'
-import { useEffect, useState } from 'react';
-import FloatingWhatsApp from './components/FloatingWhatsApp';
+import Navbar from "./sections/Navbar";
+import Hero from "./sections/Hero";
+import About from "./sections/About";
+import Experience from "./sections/Experience";
+import Education from "./sections/Education";
+
+import {
+  translations,
+  getInitialLanguage,
+  saveLanguage,
+} from "./data/lang/language";
+
+import { useEffect, useState } from "react";
+
+import FloatingWhatsApp from "./components/FloatingWhatsApp";
+import ScrollProgress from "./components/ScrollProgress";
 
 function App() {
-  const [language, setLanguage] = useState(() => {
-    return localStorage.getItem("language") || "en";
-  });
+  const [language, setLanguage] = useState(getInitialLanguage);
 
   useEffect(() => {
-    localStorage.setItem("language", language);
+    saveLanguage(language);
   }, [language]);
 
-  const t = portfolioData[language] || portfolioData["en"];
-  const profile = portfolioData.profile;
+  const translation = translations[language] || translations.en;
+  const profile = translation.profile;
+
   return (
     <div className="bg-[#FAFAFC] dark:bg-[#0B0F19] text-slate-800 dark:text-slate-200 antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-300 min-h-screen flex flex-col justify-between">
-      <Navbar language={language} setLanguage={setLanguage} t={t} profile={profile} />
+
+      <ScrollProgress />
+
+      <Navbar
+        language={language}
+        setLanguage={setLanguage}
+        translation={translation}
+        profile={profile}
+      />
+
       <main className="flex-grow">
-        <Hero t={t} profile={profile} />
-        <About t={t} profile={profile} />
+        <Hero translation={translation} profile={profile} />
+        <About translation={translation} profile={profile} language={language} />
+        <Experience translation={translation} language={language} />
+        <Education translation={translation} language={language} />
       </main>
-      <FloatingWhatsApp profile={profile} t={t} />
+
+      <FloatingWhatsApp
+        profile={profile}
+        translation={translation}
+      />
+
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

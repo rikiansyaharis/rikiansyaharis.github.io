@@ -1,0 +1,72 @@
+
+[
+  {
+    "id": 1,
+    "type": "employment",
+    "position": {
+      "en": "IT & Coding Instructor",
+      "id": "Instruktur IT & Coding"
+    },
+    "company": "Koding Akademi",
+    "startYear": 2024,
+    "endYear": null,
+    "status": "current",
+    "description": {
+      "en": "Teaching technology and programming to children and teenagers through interactive, project-based learning, covering Scratch, game development, web development, and robotics.",
+      "id": "Mengajar teknologi dan pemrograman kepada anak-anak dan remaja melalui pembelajaran interaktif berbasis proyek, meliputi Scratch, pengembangan game, web development, dan robotika."
+    },
+    "responsibilities": {
+      "en": [
+        "Delivering coding and technology lessons through practical, project-based activities.",
+        "Guiding students in developing games, websites, and robotics projects.",
+        "Introducing programming concepts, computational thinking, and problem-solving skills."
+      ],
+      "id": [
+        "Mengajar coding dan teknologi melalui kegiatan praktikum berbasis proyek.",
+        "Membimbing siswa dalam mengembangkan game, website, dan proyek robotika.",
+        "Mengenalkan konsep pemrograman, computational thinking, dan kemampuan pemecahan masalah."
+      ]
+    },
+    "technologies": [
+      "Scratch",
+      "Game Development",
+      "Web Development",
+      "Arduino",
+      "Robotics"
+    ]
+  },
+  {
+    "id": 2,
+    "type": "freelance",
+    "position": {
+      "en": "Freelance Web Developer & Graphic Designer",
+      "id": "Freelance Web Developer & Desainer Grafis"
+    },
+    "company": "Self-Employed",
+    "startYear": 2023,
+    "endYear": null,
+    "status": "current",
+    "description": {
+      "en": "Providing independent web development and graphic design services, combining technical and creative skills to support various digital and design needs.",
+      "id": "Menyediakan layanan pengembangan web dan desain grafis secara mandiri dengan menggabungkan keterampilan teknis dan kreatif untuk memenuhi berbagai kebutuhan digital dan desain."
+    },
+    "responsibilities": {
+      "en": [
+        "Developing web applications based on project requirements.",
+        "Creating graphic design materials for digital and print purposes."
+      ],
+      "id": [
+        "Mengembangkan aplikasi web sesuai kebutuhan proyek.",
+        "Membuat materi desain grafis untuk kebutuhan digital maupun cetak."
+      ]
+    },
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "Laravel",
+      "CorelDRAW"
+    ]
+  }
+]
