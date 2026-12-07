@@ -2,22 +2,32 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { MessageCircle, X, ArrowUpRight } from "lucide-react";
+import { getUser } from "../services/appServices";
 
 function FloatingWhatsApp({ profile, t }) {
+  const [user, setUser] = useState({});
   const [isOpen, setIsOpen] = useState(false);
 
-  const phone = profile?.phone;
-  const firstName = profile?.firstName || "there";
+  const getUserData = async () => {
+    try {
+      const res = await getUser();
+      setUser(res);
+    } catch (error) {
+      console.error("Error fetching user data:", error);
+    }
+  }
 
   const message =
     profile?.textWame?.replace("{firstName}", firstName) ||
     "Halo, saya tertarik dengan portfolio kamu.";
 
-  const whatsappURL = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  const whatsappURL = `https://wa.me/${user?.phone}?text=${encodeURIComponent(message)}`;
 
   useEffect(() => {
     const dismissed = sessionStorage.getItem("wa-popup-dismissed");
 
+    getUserData();
+    
     if (dismissed) return;
 
     const timer = setTimeout(() => {
@@ -46,12 +56,12 @@ function FloatingWhatsApp({ profile, t }) {
             {/* Header */}
             <div className="wa-popup-header">
               <div className="wa-popup-avatar">
-                {firstName.charAt(0).toUpperCase()}
+                <img src={user?.photo} alt="" />
                 <span className="wa-online-indicator" />
               </div>
 
               <div className="wa-popup-user">
-                <h4>{profile?.firstName || "Let's Talk"}</h4>
+                <h4>{user?.firstName || "Let's Talk"}</h4>
                 <span>
                   <span className="wa-status-dot" />
                   {t?.available || "Available for chat"}
@@ -104,6 +114,7 @@ function FloatingWhatsApp({ profile, t }) {
 
       {/* Floating Button */}
       <button
+        type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         className={`wa-link-btn floating-wa-btn ${isOpen ? "wa-button-active" : ""
           }`}

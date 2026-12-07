@@ -11,6 +11,7 @@
   --primary-subtle: rgba(15, 118, 110, 0.10);
   --primary-border: rgba(15, 118, 110, 0.35);
 
+  
   --surface: #FFFFFF;
   --surface-dark: #111827;
   --surface-alt: #F1F5F9;
@@ -167,7 +168,7 @@ code, pre, .font-mono {
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: var(--primary-hover);
   background-clip: content-box;
 }
 
@@ -777,403 +778,515 @@ code, pre, .font-mono {
 }
 
 
-/* ========================================
-   FLOATING WHATSAPP
-======================================== */
+/* =========================================
+   FLOATING WHATSAPP CONTAINER
+========================================= */
 
 .floating-wa-container {
-  position: fixed;
-  right: 28px;
-  bottom: 28px;
+  position: fixed !important;
+  right: 24px;
+  bottom: 24px;
   z-index: 9999;
-}
-
-/* ========================================
-   FLOATING BUTTON
-======================================== */
-
-.floating-wa-btn {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 
   width: 60px;
   height: 60px;
 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+  padding: 0;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   FLOATING BUTTON
+========================================= */
+
+.wa-link-btn {
+  position: relative;
+
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+  min-height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
   border: none;
   border-radius: 50%;
 
+  background: var(--primary-color);
   color: white;
-  background: #16a34a;
-
-  box-shadow: 0 8px 25px rgba(22, 163, 74, 0.3);
 
   cursor: pointer;
+  pointer-events: auto;
+
+  overflow: visible;
+  isolation: isolate;
+
   transition:
-    transform 0.3s ease,
-    background 0.3s ease,
-    box-shadow 0.3s ease;
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
 }
 
-.floating-wa-btn:hover {
-  transform: translateY(-4px);
-  background: #15803d;
-  box-shadow: 0 12px 30px rgba(22, 163, 74, 0.4);
+.wa-link-btn:hover {
+  background: var(--primary-color);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
 }
 
-.floating-wa-btn:active {
+.wa-link-btn:active {
   transform: scale(0.94);
 }
 
-.wa-button-active {
-  background: #334155;
-  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.2);
+.wa-link-btn.wa-button-active {
+  background: var(--primary-color);
 }
 
-.wa-button-active:hover {
-  background: #1e293b;
+.wa-link-btn.wa-button-active:hover {
+  background: var(--primary-color);
 }
 
-/* Notification */
-.wa-button-notification {
+/* WhatsApp SVG */
+
+.wa-link-btn svg {
+  position: relative;
+  z-index: 2;
+
+  width: 28px;
+  height: 28px;
+
+  flex-shrink: 0;
+}
+
+/* =========================================
+   PING ANIMATION
+========================================= */
+
+.wa-ping-layer {
   position: absolute;
-  top: 3px;
-  right: 3px;
+  inset: 0;
 
-  width: 12px;
-  height: 12px;
+  z-index: 0;
 
-  border: 2px solid white;
+  border: 2px solid var(--primary-color);
   border-radius: 50%;
 
-  background: #ef4444;
+  pointer-events: none;
+
+  animation: wa-ping 2.4s ease-out infinite;
 }
 
-/* ========================================
+.wa-ping-layer-2 {
+  animation-delay: 1.2s;
+}
+
+@keyframes wa-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.wa-button-active .wa-ping-layer {
+  animation: none;
+  opacity: 0;
+}
+
+/* =========================================
    CHAT POPUP
-======================================== */
+========================================= */
 
 .wa-chat-popup {
   position: absolute;
+
   right: 0;
-  bottom: 78px;
+  bottom: calc(100% + 16px);
 
   width: 340px;
-  max-width: calc(100vw - 40px);
+  max-width: calc(100vw - 48px);
+
+  display: flex;
+  flex-direction: column;
+
+  max-height: min(480px, calc(100dvh - 120px));
 
   overflow: hidden;
-  box-sizing: border-box;
 
-  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #1e293b;
+
+  border: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: 18px;
 
-  background: white;
-
-  box-shadow: 0 15px 50px rgba(15, 23, 42, 0.15);
+  box-shadow:
+    0 12px 40px rgba(15, 23, 42, 0.14),
+    0 2px 8px rgba(15, 23, 42, 0.05);
 
   transform-origin: bottom right;
+  pointer-events: auto;
 }
 
-.dark .wa-chat-popup {
-  border-color: #334155;
-  background: #0f172a;
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
-}
-
-/* ========================================
+/* =========================================
    POPUP HEADER
-======================================== */
+========================================= */
 
 .wa-popup-header {
   display: flex;
   align-items: center;
   gap: 12px;
 
-  min-width: 0;
-  padding: 17px;
+  padding: 16px 18px;
 
-  color: white;
-  background: #075e54;
+  background: var(--primary-color);
+  color: #ffffff;
+
+  flex-shrink: 0;
 }
+
+/* Avatar */
 
 .wa-popup-avatar {
   position: relative;
+
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-
-  border: 2px solid rgba(255, 255, 255, 0.4);
   border-radius: 50%;
 
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
 
   font-size: 17px;
   font-weight: 700;
 }
+.wa-popup-avatar img {
+  width: 80%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  
+}
+
+/* Online indicator */
 
 .wa-online-indicator {
   position: absolute;
   right: -1px;
   bottom: 0;
-
-  width: 12px;
-  height: 12px;
-
-  border: 2px solid #075e54;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--bg-light);
   border-radius: 50%;
-
-  background: #22c55e;
+  background: var(--primary-color);
 }
+
+/* User information */
 
 .wa-popup-user {
   flex: 1;
   min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .wa-popup-user h4 {
-  overflow: hidden;
+  margin: 0;
 
-  color: white;
-  font-size: 15px;
+  color: #ffffff;
+
+  font-size: 14px;
   font-weight: 600;
+  line-height: 1.5;
 
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.wa-popup-user span {
+.wa-popup-user > span {
   display: flex;
   align-items: center;
   gap: 6px;
 
-  margin-top: 3px;
-
   color: rgba(255, 255, 255, 0.8);
-  font-size: 12px;
+
+  font-size: 11px;
+  line-height: 1.4;
 }
+
+/* Status dot */
 
 .wa-status-dot {
   width: 7px;
   height: 7px;
-  flex-shrink: 0;
+  min-width: 7px;
 
   border-radius: 50%;
-  background: #22c55e;
+  background: var(--bg-light);
 }
 
-/* Close Button */
+/* Close button */
+
 .wa-popup-close {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-
+  padding: 0;
   border: none;
   border-radius: 50%;
 
-  color: white;
   background: transparent;
+  color: #ffffff;
 
   cursor: pointer;
-  transition: background 0.2s ease;
+
+  transition: background-color 0.2s ease;
 }
 
 .wa-popup-close:hover {
   background: rgba(255, 255, 255, 0.15);
 }
 
-/* ========================================
+/* =========================================
    POPUP BODY
-======================================== */
+========================================= */
 
 .wa-popup-body {
-  box-sizing: border-box;
-  min-width: 0;
-  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 
-  background: #f8fafc;
+  padding: 18px 16px;
+
+  min-height: 130px;
+
+  background: #f0f2f5;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
-.dark .wa-popup-body {
-  background: #111c2e;
-}
+/* Message time */
 
 .wa-message-time {
-  display: block;
-  margin-bottom: 9px;
+  align-self: center;
 
-  color: #94a3b8;
-  font-size: 11px;
+  padding: 5px 10px;
+
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.8);
+  color: #64748b;
+
+  font-size: 10px;
+  font-weight: 500;
 }
+
+/* Message bubble */
 
 .wa-message-bubble {
   width: fit-content;
-  max-width: 100%;
+  max-width: 95%;
 
-  box-sizing: border-box;
-  padding: 12px 14px;
+  padding: 11px 13px;
 
-  border: 1px solid #e2e8f0;
   border-radius: 4px 14px 14px 14px;
 
-  background: white;
-  color: #334155;
+  background: #ffffff;
+  color: var(--primary-hover);
 
   font-size: 13px;
   line-height: 1.7;
 
   overflow-wrap: anywhere;
-  word-break: normal;
+  word-break: break-word;
 
-  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
-.dark .wa-message-bubble {
-  border-color: #334155;
-  background: #1e293b;
-  color: #e2e8f0;
-}
+/* Hint */
 
 .wa-popup-hint {
-  margin-top: 12px;
+  margin: 0;
+  padding-left: 2px;
 
-  color: #94a3b8;
+  color: var(--primary-hover);
+
   font-size: 11px;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-/* ========================================
+/* =========================================
    POPUP FOOTER
-======================================== */
+========================================= */
 
 .wa-popup-footer {
-  box-sizing: border-box;
-  min-width: 0;
-  padding: 14px 18px 18px;
+  padding: 14px 16px;
 
-  background: white;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+
+  flex-shrink: 0;
 }
 
-.dark .wa-popup-footer {
-  background: #0f172a;
-}
+/* Action button */
 
 .wa-popup-action {
+  width: 100%;
+  min-height: 44px;
+
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
 
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
+  padding: 11px 14px;
 
-  padding: 13px 15px;
+  border: none;
+  border-radius: 999px;
 
-  border-radius: 30px;
-
-  color: white;
-  background: #25d366;
+  background: var(--primary-color);
+  color: #ffffff;
 
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
 
+  cursor: pointer;
+
   transition:
-    transform 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease;
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
 }
 
 .wa-popup-action:hover {
-  transform: translateY(-2px);
-  background: #16b956;
-  box-shadow: 0 5px 15px rgba(37, 211, 102, 0.25);
+  background: var(--primary-color);
+  box-shadow: 0 5px 16px rgba(37, 211, 102, 0.2);
 }
 
-.wa-popup-action span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.wa-popup-action:active {
+  transform: scale(0.98);
 }
 
-/* ========================================
+/* =========================================
+   DARK MODE
+========================================= */
+
+.dark .wa-chat-popup {
+  background: var(--primary-color);
+  color: #e2e8f0;
+
+  border-color: var(--primary-hover);
+}
+
+.dark .wa-popup-body {
+  background: #1e293b;
+}
+
+.dark .wa-message-bubble {
+  background: var(--primary-hover);
+  color: #e2e8f0;
+}
+
+.dark .wa-popup-hint {
+  color: #94a3b8;
+}
+
+.dark .wa-message-time {
+  background: var(--primary-hover);
+  color: #cbd5e1;
+}
+
+.dark .wa-popup-footer {
+  background: var(--bg-primary);
+  border-color: var(--primary-border);
+}
+
+/* =========================================
    TABLET
-======================================== */
+========================================= */
 
 @media (max-width: 768px) {
   .floating-wa-container {
-    right: 20px;
-    bottom: 20px;
-  }
-
-  .wa-chat-popup {
-    width: 330px;
-    max-width: calc(100vw - 40px);
+    right: 26px;
+    bottom: 26px;
   }
 }
 
-/* ========================================
+/* =========================================
    MOBILE
-======================================== */
+========================================= */
 
 @media (max-width: 480px) {
   .floating-wa-container {
-    right: 16px;
-    bottom: 16px;
-  }
+    right: 26px;
+    bottom: 26px;
 
-  .floating-wa-btn {
     width: 56px;
     height: 56px;
+  }
+
+  .wa-link-btn {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+  }
+
+  .wa-link-btn svg {
+    width: 26px;
+    height: 26px;
   }
 
   .wa-chat-popup {
     position: fixed;
 
     right: 16px;
-    bottom: 84px;
-    left: auto;
+    bottom: calc(16px + 56px + 12px);
 
     width: calc(100vw - 32px);
-    max-width: 340px;
-    min-width: 0;
+    max-width: 360px;
 
-    border-radius: 18px;
+    max-height: calc(100dvh - 110px);
+
     transform-origin: bottom right;
   }
 
-  .wa-popup-header {
-    gap: 10px;
-    padding: 15px;
-  }
-
-  .wa-popup-avatar {
-    width: 42px;
-    height: 42px;
-  }
-
   .wa-popup-body {
-    padding: 16px;
-  }
-
-  .wa-popup-footer {
-    padding: 12px 16px 16px;
+    min-height: 110px;
   }
 }
 
-/* ========================================
+/* =========================================
    SMALL MOBILE
-======================================== */
+========================================= */
 
 @media (max-width: 360px) {
   .floating-wa-container {
@@ -1181,48 +1294,37 @@ code, pre, .font-mono {
     bottom: 12px;
   }
 
-  .floating-wa-btn {
-    width: 52px;
-    height: 52px;
-  }
-
   .wa-chat-popup {
     right: 12px;
-    bottom: 76px;
+    bottom: calc(12px + 56px + 8px);
 
     width: calc(100vw - 24px);
     max-width: none;
   }
 
   .wa-popup-header {
-    gap: 9px;
-    padding: 13px;
-  }
-
-  .wa-popup-user h4 {
-    font-size: 14px;
-  }
-
-  .wa-popup-body {
     padding: 14px;
   }
 
-  .wa-message-bubble {
-    padding: 11px 12px;
-    font-size: 12px;
+  .wa-popup-body {
+    padding: 15px 13px;
   }
 
   .wa-popup-footer {
-    padding: 10px 13px 13px;
+    padding: 12px;
   }
 }
 
-/* ========================================
-   ACCESSIBILITY
-======================================== */
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .floating-wa-btn,
+  .wa-ping-layer {
+    animation: none;
+  }
+
+  .wa-link-btn,
   .wa-popup-close,
   .wa-popup-action {
     transition: none;

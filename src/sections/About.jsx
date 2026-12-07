@@ -145,7 +145,7 @@ function About({ translation, language }) {
           {/* RIGHT COLUMN - PROFILE OVERVIEW */}
           <div className="lg:col-span-5">
 
-            <RevealRight>
+            <Reveal>
               <HoverCard>
                 <div className="overview-card rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-sm">
 
@@ -255,7 +255,7 @@ function About({ translation, language }) {
 
                 </div>
               </HoverCard>
-            </RevealRight>
+            </Reveal>
 
           </div>
 
