@@ -55,3 +55,18 @@ export const getExperience = async () => {
         throw error;
     }
 }
+
+export const getEducation = async () => {
+    try {
+        const res = await fetch(`${url}json/education.json`);
+        if (!res.ok) {
+            throw new Error("Failed to fetch education data");
+        }
+        const educationData = await res.json();
+        
+        return educationData;
+    } catch(error) {
+        console.log(error);
+        throw error;
+    }
+}

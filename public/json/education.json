@@ -1,58 +1,67 @@
+
 {
   "education": {
     "id": [
       {
         "icon": "GraduationCap",
         "active": true,
-        "type": "Pendidikan Tinggi (S1)",
+        "type": "Pendidikan Tinggi (D4)",
         "period": "2020 - 2024",
-        "degree": "Sarjana Teknologi Informasi (S.Tr.Kom.)",
-        "institution": "Nama Universitas",
-        "description": "Fokus pada rekayasa perangkat lunak, pengembangan aplikasi web, sistem basis data, dan teknologi informasi.",
+        "degree": "Teknologi Rekayasa Perangkat Lunak",
+        "institution": "Politeknik Negeri Banyuwangi",
+        "description": "Mempelajari rekayasa perangkat lunak, pengembangan aplikasi berbasis web, analisis dan pemecahan masalah, serta perancangan dan pengelolaan basis data.",
         "highlights": [
-          "Mempelajari pengembangan aplikasi berbasis web dan rekayasa perangkat lunak.",
-          "Mendalami sistem basis data dan penerapan teknologi informasi."
+          "Mengembangkan aplikasi berbasis web dengan menerapkan konsep pemrograman dan rekayasa perangkat lunak.",
+          "Mempelajari analisis kebutuhan, identifikasi masalah, dan perancangan solusi berbasis teknologi.",
+          "Menerapkan konsep perancangan basis data, pengelolaan informasi, dan integrasi sistem.",
+          "Mengerjakan berbagai proyek pengembangan perangkat lunak sebagai penerapan materi perkuliahan."
         ]
       },
       {
         "icon": "GraduationCap",
         "active": false,
-        "type": "Pendidikan Menengah",
+        "type": "Sekolah Menengah Kejuruan (SMK)",
         "period": "2017 - 2020",
-        "degree": "Sekolah Menengah Kejuruan (SMK)",
-        "institution": "Nama Sekolah",
-        "description": "Mempelajari dasar-dasar teknologi informasi dan keterampilan sesuai bidang kejuruan.",
+        "degree": "Multimedia",
+        "institution": "SMK Muhammadiyah 1 Genteng",
+        "description": "Mempelajari desain grafis dan multimedia, dengan fokus pada pembuatan desain visual serta pengolahan konten digital.",
         "highlights": [
-          "Mempelajari dasar pemrograman dan teknologi komputer.",
-          "Mengembangkan keterampilan teknis melalui pembelajaran praktik."
+          "Membuat berbagai desain grafis seperti poster, banner, logo, dan media promosi.",
+          "Mempelajari prinsip desain visual, komposisi, tipografi, dan pengolahan elemen grafis.",
+          "Mengembangkan keterampilan video editing dan pengolahan konten multimedia.",
+          "Menggunakan perangkat lunak desain grafis untuk menghasilkan berbagai karya visual."
         ]
       }
     ],
     "en": [
       {
-        "icon": "award",
+        "icon": "GraduationCap",
         "active": true,
-        "type": "Undergraduate Education",
+        "type": "Higher Education (Applied Bachelor's Degree)",
         "period": "2020 - 2024",
-        "degree": "Bachelor of Applied Computer Science",
-        "institution": "University Name",
-        "description": "Focused on software engineering, web application development, database systems, and information technology.",
+        "degree": "Software Engineering Technology",
+        "institution": "Politeknik Negeri Banyuwangi",
+        "description": "Studied software engineering, web application development, problem analysis and solving, as well as database design and management.",
         "highlights": [
-          "Studied web application development and software engineering.",
-          "Explored database systems and information technology applications."
+          "Developed web-based applications by applying programming concepts and software engineering principles.",
+          "Studied requirements analysis, problem identification, and the design of technology-based solutions.",
+          "Applied database design, information management, and system integration concepts.",
+          "Worked on various software development projects to put academic knowledge into practice."
         ]
       },
       {
-        "icon": "award",
+        "icon": "GraduationCap",
         "active": false,
-        "type": "Secondary Education",
+        "type": "Vocational High School",
         "period": "2017 - 2020",
-        "degree": "Vocational High School",
-        "institution": "School Name",
-        "description": "Studied information technology fundamentals and practical skills related to the vocational field.",
+        "degree": "Multimedia",
+        "institution": "SMK Muhammadiyah 1 Genteng",
+        "description": "Studied graphic design and multimedia, with a focus on visual design creation and digital content production.",
         "highlights": [
-          "Learned programming fundamentals and computer technology.",
-          "Developed technical skills through practical learning."
+          "Created various graphic designs, including posters, banners, logos, and promotional materials.",
+          "Learned visual design principles, composition, typography, and graphic elements.",
+          "Developed video editing and multimedia content production skills.",
+          "Used graphic design software to produce a variety of visual materials."
         ]
       }
     ]

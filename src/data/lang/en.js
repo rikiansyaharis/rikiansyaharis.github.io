@@ -41,5 +41,10 @@ export const en = {
       title: "Work",
       accent: "Experience",
       sortDesc: "Professional experience in education, technology consulting, and software implementation."
+    },
+    education: {
+        title: "Education History",
+        description: "Formal academic foundation that enhances computer knowledge, pedagogy, and software implementation.",
+        highlights: "Learning Points",
     }
 };

@@ -42,5 +42,10 @@ export const id = {
       title: "Pengalaman",
       accent: "Kerja",
       sortDesc: "Pengalaman profesional dalam lingkungan pendidikan, bimbingan teknologi, dan implementasi perangkat lunak."
+    },
+    education: {
+        title: "Riwayat Pendidikan",
+        description: "Fondasi akademik formal yang memperkuat penguasaan ilmu komputer, pedagogi teknologi, dan rekayasa perangkat lunak.",
+        highlights: "Poin Pembelajaran",
     }
 }
