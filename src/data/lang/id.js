@@ -47,5 +47,9 @@ export const id = {
         title: "Riwayat Pendidikan",
         description: "Fondasi akademik formal yang memperkuat penguasaan ilmu komputer, pedagogi teknologi, dan rekayasa perangkat lunak.",
         highlights: "Poin Pembelajaran",
-    }
+    },
+    skills: {
+        title: "Keahlian & Kemampuan",
+        sortDesc: "Kombinasi kemampuan teknis pemrograman, keahlian mendidik STEM, desain visual, dan optimasi strategi pencarian tanpa persentase buatan.",
+    },
 }

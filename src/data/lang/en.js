@@ -46,5 +46,9 @@ export const en = {
         title: "Education History",
         description: "Formal academic foundation that enhances computer knowledge, pedagogy, and software implementation.",
         highlights: "Learning Points",
-    }
+    },
+    skills: {
+        title: "Skills & Capabilities",
+        sortDesc: "A combination of technical programming skills, expertise in STEM education, visual design, and search strategy optimization—without any artificial inflation.",
+    },
 };

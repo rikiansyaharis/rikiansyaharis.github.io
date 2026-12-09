@@ -1,6 +1,8 @@
 const profile = `${import.meta.env.BASE_URL}images/Profil.png`;
 const cvUrl = `${import.meta.env.BASE_URL}doc/CV-Rikiansyah-Aris-Kurniawan.pdf`;
+
 const url = `${import.meta.env.BASE_URL}`;
+
 export const getUser = async () => {
     try {
         const res = await fetch(`${url}json/user.json`);
@@ -63,8 +65,21 @@ export const getEducation = async () => {
             throw new Error("Failed to fetch education data");
         }
         const educationData = await res.json();
-        
         return educationData;
+    } catch(error) {
+        console.log(error);
+        throw error;
+    }
+}
+
+export const getSkill = async () => {
+    try {
+        const res = await fetch(`${url}json/skills.json`);
+        if (!res.ok) {
+            throw new Error("Failed to fetch skill data");
+        }
+        const skillData = await res.json();
+        return skillData;
     } catch(error) {
         console.log(error);
         throw error;

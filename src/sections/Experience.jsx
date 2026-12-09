@@ -34,13 +34,15 @@ function Experience({ translation, language }) {
         >
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                <div className="max-w-3xl  mb-16 text-center mx-auto">
+                <div className="text-center max-w-3xl mx-auto mb-16 reveal">
                     <h2 className="section-title">
-                        {translation?.experience?.title}  {translation?.experience?.accent}
+                        {translation?.experience?.title || " "}
                     </h2>
+
                     <div className="w-20 h-1 mx-auto rounded-full bg-[var(--primary-color)] mt-3" />
-                    <p className="mt-3 text-sm text-[var(--text-muted)] dark:text-[var(--text-light)]">
-                        {translation?.experience?.sortDesc}
+
+                    <p className="text-base sm:text-lg text-[var(--text-muted)] dark:text-[var(--text-light)] mt-4">
+                        {translation?.experience?.sortDesc || " "}
                     </p>
                 </div>
 
@@ -151,15 +153,9 @@ function Experience({ translation, language }) {
                                             </p>
 
                                             <ul className="text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
-                                                <li>
-                                                    Mengajar dasar-dasar pemrograman menggunakan Scratch serta membimbing siswa dalam pengembangan game dan website.
-                                                </li>
-                                                <li>
-                                                    Merancang dan melaksanakan kegiatan pembelajaran berbasis proyek untuk meningkatkan pemahaman teknologi dan logika pemrograman siswa.
-                                                </li>
-                                                <li>
-                                                    Membimbing siswa dalam merancang, membuat, dan mengembangkan proyek robotika serta penerapan teknologi mikrokontroler.
-                                                </li>
+                                                <li>Mengajar dasar-dasar pemrograman menggunakan Scratch serta membimbing siswa dalam pengembangan game dan website.</li>
+                                                <li>Merancang dan melaksanakan kegiatan pembelajaran berbasis proyek untuk meningkatkan pemahaman teknologi dan logika pemrograman siswa.</li>
+                                                <li>Membimbing siswa dalam merancang, membuat, dan mengembangkan proyek robotika serta penerapan teknologi mikrokontroler.</li>
                                             </ul>
                                         </div>
 

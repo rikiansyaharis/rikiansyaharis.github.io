@@ -20,15 +20,11 @@ function Education({ translation, language }) {
     useEffect(() => {
         fetchDataEducation();
     }, [language]);
-    console.log("EDUCATION:", edu);
-    console.log("LANGUAGE:", language);
-    console.log("EDU:", edu);
-    console.log("IS ARRAY:", Array.isArray(edu));
 
     return (
 
 
-        <section id="education" className="py-24 bg-[var(--bg)] relative">
+        <section id="education" className="py-24 bg-[var(--bg)] relative dark:bg-slate-900/40 border-y border-slate-200/60 dark:border-slate-800/60">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
                 {/* Section Header */}
@@ -39,7 +35,7 @@ function Education({ translation, language }) {
 
                     <div className="w-20 h-1 mx-auto rounded-full bg-[var(--primary-color)] mt-3" />
 
-                    <p className="text-base sm:text-lg text-[var(--text-muted)] mt-4">
+                    <p className="text-base sm:text-lg text-[var(--text-muted)] dark:text-[var(--text-light)] mt-4">
                         {translation?.education?.description || " "}
                     </p>
                 </div>
@@ -96,8 +92,7 @@ function Education({ translation, language }) {
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         { edu.map((item) => (
-                            <div className="group relative overflow-hidden rounded-[var(--radius-lg)] border bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-7 shadow-[var(--shadow-sm)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[var(--primary-color)] hover:shadow-[var(--shadow-md)]">
-                                <div className="absolute top-0 left-0 right-0 h-[3px] bg-[var(--primary-color)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                            <div key={`${item.degree}-${item.institution}`} className="group  overflow-hidden rounded-[var(--radius-lg)] border bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-7 shadow-[var(--shadow-sm)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[var(--primary-color)] hover:shadow-[var(--shadow-md)]">
                                 <div className="flex items-center gap-4 mb-4">
                                     <div className="w-12 h-12 rounded-xl shrink-0 flex items-center justify-center bg-[var(--primary-subtle)] text-[var(--primary-color)] transition-colors duration-300">
                                         <GraduationCap className="w-6 h-6 " />
@@ -136,8 +131,6 @@ function Education({ translation, language }) {
                 )}
             </div>
         </section>
-
-
     )
 }
 

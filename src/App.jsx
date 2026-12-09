@@ -16,6 +16,7 @@ import { useEffect, useState } from "react";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import ScrollProgress from "./components/ScrollProgress";
 import { UserProvider } from "./context/UserContext";
+import Skills from "./sections/Skills";
 
 function App() {
   const [language, setLanguage] = useState(getInitialLanguage);
@@ -46,6 +47,7 @@ function App() {
             <About translation={translation} profile={profile} language={language} />
             <Experience translation={translation} language={language} />
             <Education translation={translation} language={language} />
+            <Skills translation={translation} language={language} />
           </main>
 
 

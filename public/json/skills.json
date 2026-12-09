@@ -1,0 +1,96 @@
+{
+  "skills": {
+    "id": [
+      {
+        "type": "Programming",
+        "sortDesc": "Pengembangan aplikasi web terstruktur dari struktur frontend semantik hingga logika backend server-side.",
+        "skill": [
+          "HTML5 & Semantic Web",
+          "CSS3 & Tailwind CSS/Bootstrap",
+          "JavaScript",
+          "PHP Fundamentals",
+          "Laravel Framework",
+          "Clean Code, Modular & MVC Pattern",
+          "Version Control (Git)",
+          "Database Management (MySQL)"
+        ]
+      },
+      {
+        "type": "Education & Tech",
+        "sortDesc": "Pengajaran interaktif berbasis perakitan hardware, visual block programming, dan computational thinking.",
+        "skill": [
+          "Scratch Visual Programming",
+          "Pictoblox Visual Programming",
+          "Robotics Lego Education",
+          "2D Game Development"
+        ]
+      },
+      {
+        "type": "Design & Creative",
+        "sortDesc": "Kreasi visual edukatif, materi promosi, infografis presentasi, dan konsistensi sistem identitas visual.",
+        "skill": [
+          "Graphic Design Principles",
+          "Canva Pro Publishing",
+          "UI/UX Layout Basics",
+          "Typography & Color Theory",
+          "Educational Infographics",
+          "High Clarity & Visual Engagement"
+        ]
+      },
+      {
+        "type": "SEO & Optimization",
+        "sortDesc": "Strategi meningkatkan visibilitas mesin telusur melalui penataan kode semantik dan audit performa teknis.",
+        "skill": [
+          "Keyword Research",
+          "SEO Metadata"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "type": "Programming",
+        "sortDesc": "Structured web application development, from semantic frontend structure to server-side backend logic.",
+        "skill": [
+          "HTML5 & Semantic Web",
+          "CSS3 & Tailwind CSS/Bootstrap",
+          "JavaScript",
+          "PHP Fundamentals",
+          "Laravel Framework",
+          "Clean Code, Modular & MVC Pattern",
+          "Version Control (Git)",
+          "Database Management (MySQL)"
+        ]
+      },
+      {
+        "type": "Education & Tech",
+        "sortDesc": "Interactive teaching through hardware assembly, visual block programming, and computational thinking.",
+        "skill": [
+          "Scratch Visual Programming",
+          "Pictoblox Visual Programming",
+          "Robotics Lego Education",
+          "2D Game Development"
+        ]
+      },
+      {
+        "type": "Design & Creative",
+        "sortDesc": "Creating educational visuals, promotional materials, presentation infographics, and consistent visual identity systems.",
+        "skill": [
+          "Graphic Design Principles",
+          "Canva Pro Publishing",
+          "UI/UX Layout Basics",
+          "Typography & Color Theory",
+          "Educational Infographics",
+          "High Clarity & Visual Engagement"
+        ]
+      },
+      {
+        "type": "SEO & Optimization",
+        "sortDesc": "Strategies to improve search engine visibility through semantic code structure and technical performance audits.",
+        "skill": [
+          "Keyword Research",
+          "SEO Metadata"
+        ]
+      }
+    ]
+  }
+}
